@@ -15,7 +15,7 @@ class SQLAlchemyConfig(BaseModel):
 
 class PostgresConfig(BaseModel):
     host: str = Field(default="localhost")
-    port: int = Field(default=5432)
+    port: int = Field(default=543)
     user: str = Field(default="user")
     password: SecretStr = Field(default=SecretStr("password"))
     name: str = Field(default="db_name")

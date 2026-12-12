@@ -4,7 +4,7 @@ from advanced_alchemy.extensions.litestar import providers
 from litestar import Controller, delete, get, patch, post, status_codes
 from litestar.params import Parameter
 
-from src.users.dto import UserCreateDTO, UserReadDTO, UserUpdateDTO
+from src.users.dto import UserCreate, UserReadDTO, UserUpdate
 from src.users.models import User
 from src.users.service import UsersService
 
@@ -30,16 +30,15 @@ class UserController(Controller):
 
     @post(
         path="/",
-        dto=UserCreateDTO,
         return_dto=UserReadDTO,
     )
     async def create_author(
         self,
         users_service: UsersService,
-        data: User,
+        data: UserCreate,
     ) -> User:
         """Create a new user."""
-        return await users_service.create(data)
+        return await users_service.create_user(data)
 
     @get(path="/{user_id:int}", return_dto=UserReadDTO)
     async def get_user(
@@ -53,18 +52,18 @@ class UserController(Controller):
         """Get an existing user."""
         return await users_service.get(user_id)
 
-    @patch(path="/{user_id:int}", status_code=status_codes.HTTP_200_OK, dto=UserUpdateDTO, return_dto=UserReadDTO)
+    @patch(path="/{user_id:int}", status_code=status_codes.HTTP_200_OK, return_dto=UserReadDTO)
     async def update_author(
         self,
         users_service: UsersService,
-        data: User,
+        data: UserUpdate,
         user_id: int = Parameter(
             title="User ID",
             description="The user to update.",
         ),
     ) -> User:
         """Update an author."""
-        return await users_service.update(data, item_id=user_id, auto_commit=True)
+        return await users_service.update_user(user_id, data)
 
     @delete(path="/{user_id:int}", status_code=status_codes.HTTP_204_NO_CONTENT)
     async def delete_author(

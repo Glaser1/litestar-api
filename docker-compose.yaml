@@ -5,7 +5,7 @@ services:
       dockerfile: Dockerfile
     env_file: .env
     ports:
-    - "8000:8000"
+      - "8000:8000"
     container_name: litestar_api
     depends_on:
       db:

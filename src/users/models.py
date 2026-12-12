@@ -1,8 +1,7 @@
-from pydantic.alias_generators import to_snake
-from sqlalchemy import String
-from sqlalchemy.orm import Mapped, mapped_column, declared_attr
 from advanced_alchemy.extensions.litestar import base
-
+from pydantic.alias_generators import to_snake
+from sqlalchemy import LargeBinary, String
+from sqlalchemy.orm import Mapped, declared_attr, mapped_column
 
 
 class User(base.BigIntAuditBase):
@@ -14,3 +13,4 @@ class User(base.BigIntAuditBase):
 
     name: Mapped[str] = mapped_column(String(70))
     surname: Mapped[str] = mapped_column(String(120))
+    password_hash: Mapped[bytes | None] = mapped_column(LargeBinary)

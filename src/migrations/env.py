@@ -4,9 +4,8 @@ from logging.config import fileConfig
 from sqlalchemy import pool
 from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import async_engine_from_config
-from advanced_alchemy.extensions.litestar import base
-
 from src.config import config as cfg
+from src.users.models import User
 
 from alembic import context
 
@@ -20,11 +19,8 @@ config.set_main_option("sqlalchemy.url", cfg.db.async_url.render_as_string(hide_
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
-# add your model's MetaData object here
-# for 'autogenerate' support
-# from myapp import mymodel
-# target_metadata = mymodel.Base.metadata
-target_metadata = base.BigIntAuditBase.metadata
+# Import the model so that its table is registered before autogeneration.
+target_metadata = User.metadata
 
 # other values from the config, defined by the needs of env.py,
 # can be acquired:
